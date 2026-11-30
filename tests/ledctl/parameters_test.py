@@ -98,21 +98,15 @@ def test_parameter_log_level_all_values(ledctl_binary):
 
 
 def parse_version(lines):
-    help_header = [
-        "Enclosure LED Control Application",
-        "Copyright (C) 2009-2024 Intel Corporation."
-    ]
-
-    assert (lines[0].startswith(help_header[0]))
-    assert (lines[1] == help_header[1])
-    assert (lines[2] == "")
+    assert (lines[0].startswith("Enclosure LED Control Application"))
+    assert (lines[1] == "")
 
 
 # Check help style and verify that size is no longer than 100.
 def parse_help(lines):
     parse_version(lines)
 
-    line_inter = iter(lines[3:])
+    line_inter = iter(lines[2:])
 
     line = next(line_inter)
     assert (line.startswith("Usage: ledctl --"))
