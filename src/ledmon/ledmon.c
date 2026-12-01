@@ -107,7 +107,7 @@ static int foreground;
  * Internal variable of monitor service. It is the pattern used to print out
  * information about the version of monitor service.
  */
-static char *ledmon_version = "Intel(R) Enclosure LED Monitor Service %s %s\n\n";
+static char *ledmon_version = "Enclosure LED Monitor Service %s %s\n\n";
 
 /**
  * Internal variable of monitor service. It is used to help parse command line
