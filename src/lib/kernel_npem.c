@@ -225,6 +225,9 @@ struct slot_property *kernel_npem_slot_property_init(struct cntrl_device *kernel
 
 status_t kernel_npem_write(struct block_device *device, enum led_ibpi_pattern ibpi)
 {
+	if (ibpi == device->ibpi_prev)
+		return STATUS_SUCCESS;
+
 	if (ibpi < LED_IBPI_PATTERN_NORMAL || ibpi > LED_IBPI_PATTERN_LOCATE_OFF)
 		return STATUS_INVALID_STATE;
 
